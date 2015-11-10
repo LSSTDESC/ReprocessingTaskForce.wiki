@@ -23,7 +23,9 @@ LSST DM is using _eups_ as a code version manager and _scons_ as a Software CONS
     setup -k -r .
     scons opt=3
 
-_*note : at the moment, building the obs_cfht package will generate an error, that can simply be ignored (!) _
+_**note**
+***
+ : at the moment, building the obs_cfht package will generate an error, that can simply be ignored (!) _
 
     eups declare -r . -t your_userid   # where your_userid is your user id on the computer that you are using  
 
