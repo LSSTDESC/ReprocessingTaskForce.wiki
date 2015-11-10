@@ -1,0 +1,1 @@
+There are several way to install the LSST DM stack,they are documented in [LSST Confluence](https://confluence.lsstcorp.org/display/LSWUG/LSST+Stack+Installation)
