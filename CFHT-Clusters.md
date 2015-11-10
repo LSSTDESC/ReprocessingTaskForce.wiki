@@ -27,6 +27,36 @@ The [butler](https://confluence.slac.stanford.edu/download/attachments/198087681
      setup pipe_tasks
      ingestImages.py input rawDownload/A2261/*.fz --mode link  # The --mode link will create links instead of copying files
 
+### Create a configuration file for processCcd
+
+The processConfig.py configuration file should be present in the working directory. It contains the list of customized configuration parameters. A working initial list can be created in the following way:
+
+    cat > processConfig.py
+     root.calibrate.repair.cosmicray.nCrPixelMax=1000000
+
+     from lsst.meas.astrom.anetAstrometry import ANetAstrometryTask
+     root.calibrate.astrometry.retarget(ANetAstrometryTask)
+     root.calibrate.astrometry.solver.sipOrder=4
+
+     root.calibrate.photocal.fluxField='base_CircularApertureFlux_6_0_flux'
+     root.calibrate.photocal.magLimit=22.0
+     root.calibrate.photocal.photoCatName="e2v"
+     root.calibrate.photocal.applyColorTerms=True
+     root.calibrate.photocal.badFlags=['base_PixelFlags_flag_edge', 'base_PixelFlags_flag_interpolated', 'base_PixelFlags_flag_saturated', 'base_PixelFlags_flag_crCenter']
+
+    ^D
+
+### run processCcd.py
+
+The following setup shuld be issued once for all in the current shell:
+    setup obs_cfht -k -t your_userid
+    setup astrometry_net_data -k -t your_userid
+
+    processCcd.py input --output output --id visit=806305 ccd=12 --configfile processConfig.py
+
+This will process the images corresponding to the ccd #12 of the exposure #806305. The output catalogs will be created in the output directory following a structure compatible with the butler. 
+
+
 
 
 
