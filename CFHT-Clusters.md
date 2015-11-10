@@ -56,6 +56,8 @@ The following setup shuld be issued once for all in the current shell:
 
 This will process the images corresponding to the ccd #12 of the exposure #806305. The output catalogs will be created in the output directory following a structure compatible with the butler. 
 
+With stack v11_0 and depending on the exposure time a crash is possible in the star selection routine used in the PSF determination. In this case, one should install the meas_algorithm package from the github master branch (see: [[Installing the LSST DM stack and the related packages]])
+
 
 
 
