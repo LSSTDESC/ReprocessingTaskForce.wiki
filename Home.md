@@ -7,3 +7,6 @@ The LSST DM documentation is maintained in [Confluence](https://confluence.lsstc
 
 ## Datasets
 * [[CFHT Clusters]]
+
+## References
+* [[Instruments]]
