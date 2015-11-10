@@ -1,1 +1,3 @@
-There are several way to install the LSST DM stack,they are documented in the [LSST Confluence documentation](https://confluence.lsstcorp.org/display/LSWUG/LSST+Stack+Installation)
+# LSST DM Stack
+
+There are several way to install the LSST DM stack,they are documented in the [LSST Confluence documentation](https://confluence.lsstcorp.org/display/LSWUG/LSST+Stack+Installation). Unless you are absolutely needing the bleeding edge version of the stack (from the master branch) we recommend to stick to the official tagged versions and to use either the [CernVM-FS distribution](https://github.com/airnandez/lsst-cvmfs) or the binary distribution using [conda](https://community.lsst.org/t/installing-lsst-stack-binaries-with-conda-screencast/361) 
