@@ -58,7 +58,9 @@ This will process the images corresponding to the ccd #12 of the exposure #80630
 
 With stack v11_0 and depending on the exposure time a crash is possible in the star selection routine used in the PSF determination. In this case, one should install the meas_algorithm package from the github master branch (see: [[Installing the LSST DM stack and the related packages]])
 
+### Astrometry
 
+In order to solve the Astrometry on Abell 2261, one should download the SDSS DR9 Healpix tiles #176 and 503.
 
 
 
