@@ -34,10 +34,6 @@ The processConfig.py configuration file should be present in the working directo
     cat > processConfig.py
      root.calibrate.repair.cosmicray.nCrPixelMax=1000000
 
-     from lsst.meas.astrom.anetAstrometry import ANetAstrometryTask
-     root.calibrate.astrometry.retarget(ANetAstrometryTask)
-     root.calibrate.astrometry.solver.sipOrder=4
-
      root.calibrate.photocal.fluxField='base_CircularApertureFlux_6_0_flux'
      root.calibrate.photocal.magLimit=22.0
      root.calibrate.photocal.photoCatName="e2v"
@@ -59,6 +55,12 @@ This will process the images corresponding to the ccd #12 of the exposure #80630
 With stack v11_0 and depending on the exposure time a crash is possible in the star selection routine used in the PSF determination. In this case, one should install the meas_algorithm package from the github master branch (see: [[Installing the LSST DM stack and the related packages]])
 
 ### Astrometry
+
+Two astrometry solvers are available. By default the LSST stack is using the algorithm developed for HSC. An alternative solver based on astrometry.net can be used by adding the following lines in processConfig.py:
+     
+     from lsst.meas.astrom.anetAstrometry import ANetAstrometryTask
+     root.calibrate.astrometry.retarget(ANetAstrometryTask)
+     root.calibrate.astrometry.solver.sipOrder=4     # Degree of the polynomial used for the sip distorsion
 
 In order to solve the Astrometry on Abell 2261, one should download the SDSS DR9 Healpix tiles #176 and 503 (see [[Getting astrometry reference files]])
 
