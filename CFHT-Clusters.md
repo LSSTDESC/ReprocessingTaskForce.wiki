@@ -60,7 +60,7 @@ With stack v11_0 and depending on the exposure time a crash is possible in the s
 
 ### Astrometry
 
-In order to solve the Astrometry on Abell 2261, one should download the SDSS DR9 Healpix tiles #176 and 503.
+In order to solve the Astrometry on Abell 2261, one should download the SDSS DR9 Healpix tiles #176 and 503 (see [[Getting astrometry reference files]])
 
 
 
