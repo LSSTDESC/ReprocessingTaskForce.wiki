@@ -8,6 +8,13 @@ in order to download them:
 
     wget --content-disposition -i FILE_NAME 
 
+### Abell 2261
+
+|Visit  |Pos| Filter  | Remarks   |
+|-------|---|---------|-----------|
+|757096 | 1 |R.MP9601 |dead amp : 0-11 dead CCD : 7,9,10|
+|757097 | 1 |R.MP9601 |dead amp : 0-11 dead CCD : 7,9,10|
+
 ## Image reduction 
 
 The fist step of the image reduction in DM stack is the processCcd command line task. Assuming that the stack is installed according to the [[Installing the LSST DM stack and the related packages]] page, here are the steps to set up the directory structure and run processCcd:
