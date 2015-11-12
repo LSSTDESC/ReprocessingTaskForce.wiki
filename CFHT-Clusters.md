@@ -12,8 +12,30 @@ in order to download them:
 
 |Visit  |Pos| Filter  | Remarks   |
 |-------|---|---------|-----------|
-|757096 | 1 |R.MP9601 |dead amp : 0-11 dead CCD : 7,9,10|
-|757097 | 1 |R.MP9601 |dead amp : 0-11 dead CCD : 7,9,10|
+|757096 | 1 |r.MP9601 |dead amp : 0-11 - dead CCD : 7,9,10|
+|757097 | 1 |r.MP9601 |dead amp : 0-11 - dead CCD : 7,9,10
+|757098 | 1 |r.MP9601 |dead amp : 0-11 - dead CCD : 7,9,10|
+|757099 | 1 |r.MP9601 |dead amp : 0-11 - dead CCD : 7,9,10|
+|757100 | 2 |r.MP9601 |dead amp : 0-11 - dead CCD : 7,9,10|
+|757101 | 2 |r.MP9601 |dead amp : 0-11 - dead CCD : 7,9,10|
+|757102 | 2 |r.MP9601 |dead amp : 0-11 - dead CCD : 7,9,10|
+|757103 | 2 |r.MP9601 |dead amp : 0-11 - dead CCD : 7,9,10|
+|757104 | 1 |g.MP9401 |dead amp : 0-11 - dead CCD : 7,9,10|
+|757105 | 1 |g.MP9401 |dead amp : 0-11 - dead CCD : 7,9,10|
+|757227 | 2 |g.MP9401 |dead amp : 0-11 - dead CCD : 7,9,10|
+|757228 | 2 |g.MP9401 |dead amp : 0-11 - dead CCD : 7,9,10|
+|806305 | 1 |r.MP9601 |
+|806306 | 1 |r.MP9601 |
+|806307 | 1 |r.MP9601 |
+|806308 | 1 |r.MP9601 |
+|806309 | 1 |g.MP9401 |
+|806310 | 1 |g.MP9401 |
+|806314 | 2 |g.MP9401 |
+|806315 | 2 |g.MP9401 |
+|806316 | 2 |r.MP9601 |
+|806317 | 2 |r.MP9601 |
+|806318 | 2 |r.MP9601 |
+|806319 | 2 |r.MP9601 |
 
 ## Image reduction 
 
