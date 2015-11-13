@@ -81,7 +81,25 @@ The following setup shuld be issued once for all in the current shell:
 
 This will process the images corresponding to the ccd #12 of the exposure #806305. The output catalogs will be created in the output directory following a structure compatible with the butler. 
 
-With stack v11_0 and depending on the exposure time a crash is possible in the star selection routine used in the PSF determination. In this case, one should install the meas_algorithm package from the github master branch (see: [[Installing the LSST DM stack and the related packages]])
+With stack v11_0 and depending on the exposure time, a crash is possible in the star selection routine used in the PSF determination. In this case, one should install the meas_algorithm package from the github master branch (see: [[Installing the LSST DM stack and the related packages]])
+
+In order to process several images in a single command, one can create a file containing the list of images as the following:
+
+    cat AB2261_good_r.list
+    --id visit=806305 ccd=0..35
+    --id visit=806306 ccd=0..35
+    --id visit=806307 ccd=0..35
+    --id visit=806308 ccd=0..35
+    --id visit=806416 ccd=0..35
+    --id visit=806417 ccd=0..35
+    --id visit=806418 ccd=0..35
+    --id visit=806419 ccd=0..35
+
+Then the command will be: 
+
+     processCcd.py input --output output @AB2261_good_r.list --configfile processConfig.py  --clobber-config -j 4
+
+the parameter -j 4 indicates that the task is going to use 4 processors (1 ccd / processor)
 
 ### Astrometry
 
@@ -92,6 +110,32 @@ Two astrometry solvers are available. By default the LSST stack is using the alg
      root.calibrate.astrometry.solver.sipOrder=4     # Degree of the polynomial used for the sip distorsion
 
 In order to solve the Astrometry on Abell 2261, one should download the SDSS DR9 Healpix tiles #176 and 503 (see [[Getting astrometry reference files]])
+
+## Coaddition
+
+Coadding images requires several steps:
+
+### Create a skymap
+
+The first thing is to determine the boundary in sidereal coordinates of the region of interest. For AB2261 this is : 260.8103, 32.2744, 260.9368, 32.5138.
+
+We create a configuration file:
+
+    cat > makeSkyMapConfig.py
+    config.skyMap = "discrete"
+    config.skyMap["discrete"].projection='TAN'
+    config.skyMap["discrete"].raList = [260.8103, 260.9368]
+    config.skyMap["discrete"].decList = [32.2744, 32.5138]
+    config.skyMap["discrete"].radiusList = [0.0, 0.0]
+    config.skyMap["discrete"].pixelScale = 0.185
+    config.skyMap["discrete"].patchBorder = 100
+    config.skyMap["discrete"].tractOverlap = 1.0
+    config.skyMap["discrete"].patchInnerDimensions=[4000, 4000]
+    ^D
+
+There are several possible mapping scheme and projection. This one looks reasonable to me
+
+For some obscure reason we need to create the following link:
 
 
 
