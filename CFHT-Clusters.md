@@ -136,9 +136,41 @@ We create a configuration file:
 There are several possible mapping scheme and projection. This one looks reasonable to me
 
 For some obscure reason we need to create the following link:
+    cd output/calexp
+    ln -s .. _parent
+    cd ../.. 
 
+then we run makeSkyMap:
 
+    makeSkyMap.py output/calexp --configfile makeSkyMapConfig.py --output output/coadd_dir
 
+Each tile in the skyMap is identified by a tract and a patch number
 
+### Identify the list of tract, patch overlaping the region of interest
+
+   reportPatches.py output/coadd_dir --config raDecRange="260.8103, 32.27445, 260.9367, 32.5138" --id tract=0 patch=0,0 filter=r > patches.txt
+
+the "--id tract=0 patch=0,0" is meaningless but mandatory (this will probably be improved in the future)
+
+Then we need to modify a little bit the patches.txt file:
+    
+     sed -e 's/^/--id filter=r /' patches.txt > patches_r.txt
+
+### Warp images to adjust them to the sky map patches
+
+    We create a file AB2261_good_r.list containing the following:
+
+    --selectId filter=r  visit=806305 
+    --selectId filter=r  visit=806306 
+    --selectId filter=r  visit=806307
+    --selectId filter=r  visit=806308 
+    --selectId filter=r  visit=806416
+    --selectId filter=r  visit=806417
+    --selectId filter=r  visit=806418 
+    --selectId filter=r  visit=806419 
+
+and run the makeCoaddTemExp task:
+
+    makeCoaddTempExp.py output/calexp --output output/coadd_dir --id filter=r @patches_r.txt @AB2261_coadd_good_r.list -j 4
 
 
