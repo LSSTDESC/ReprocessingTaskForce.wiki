@@ -175,6 +175,8 @@ and run the makeCoaddTemExp task:
 
 This will create one warped image for each visit/ccd contributing to a each given patch/tract
 
+One may have to add the option --timeout 9999999 when running in multiprocessor mode (-j) in order to avoid a timeout error.
+
 
 ### Assembling the coadded images
 
