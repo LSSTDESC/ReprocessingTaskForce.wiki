@@ -173,4 +173,9 @@ and run the makeCoaddTemExp task:
 
     makeCoaddTempExp.py output/calexp --output output/coadd_dir --id filter=r @patches_r.txt @AB2261_coadd_good_r.list -j 4
 
+This will create one warped image for each visit/ccd contributing to a each given patch/tract
 
+
+### Assembling the coadded images
+
+assembleCoadd.py output/coadd_dir --id filter=r @patches_r.txt @AB2261_coadd_good_r.list
