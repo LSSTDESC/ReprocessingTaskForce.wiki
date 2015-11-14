@@ -178,4 +178,4 @@ This will create one warped image for each visit/ccd contributing to a each give
 
 ### Assembling the coadded images
 
-assembleCoadd.py output/coadd_dir --id filter=r @patches_r.txt @AB2261_coadd_good_r.list
+    assembleCoadd.py output/coadd_dir --id filter=r @patches_r.txt @AB2261_coadd_good_r.list
