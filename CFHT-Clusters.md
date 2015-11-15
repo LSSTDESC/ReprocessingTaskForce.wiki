@@ -181,3 +181,5 @@ One may have to add the option --timeout 9999999 when running in multiprocessor 
 ### Assembling the coadded images
 
     assembleCoadd.py output/coadd_dir --id filter=r @patches_r.txt @AB2261_coadd_good_r.list
+
+At the moment, this last step is not working. The error may be related to the Jira ticket: DM-4305
