@@ -180,6 +180,10 @@ One may have to add the option --timeout 9999999 when running in multiprocessor 
 
 ### Assembling the coadded images
 
-    assembleCoadd.py output/coadd_dir --id filter=r @patches_r.txt @AB2261_coadd_good_r.list
+    assembleCoadd.py output/coadd_dir @patches_r.txt @AB2261_coadd_good_r.list
 
-At the moment, this last step is not working. The error may be related to the Jira ticket: DM-4305
+In order to work, assembleCoadd needs a special entry in MegacamMapper.paf and a recent version of pipe_tasks (post DM-4305)
+
+The following image corresponds to the patch 5,4
+
+![patch 5,4](https://github.com/DarkEnergyScienceCollaboration/ReprocessingTaskForce/blob/master/doc/images/AB2261_coadd_r_5_4_example.png)
