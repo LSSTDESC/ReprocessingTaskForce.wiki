@@ -133,7 +133,7 @@ We create a configuration file:
     config.skyMap["discrete"].patchInnerDimensions=[4000, 4000]
     ^D
 
-There are several possible mapping scheme and projection. This one looks reasonable to me
+There are several possible mapping scheme and projection. This one looks reasonable.
 
 For some obscure reason we need to create the following link:
     cd output/calexp
@@ -184,6 +184,6 @@ One may have to add the option --timeout 9999999 when running in multiprocessor 
 
 In order to work, assembleCoadd needs a special entry in MegacamMapper.paf and a recent version of pipe_tasks (post DM-4305)
 
-The following image corresponds to the patch 5,4
+The following image corresponds to tract=0, patch=5,4
 
 ![patch 5,4](https://github.com/DarkEnergyScienceCollaboration/ReprocessingTaskForce/blob/master/doc/images/AB2261_coadd_r_5_4_example.png)
