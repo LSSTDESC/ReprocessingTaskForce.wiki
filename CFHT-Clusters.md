@@ -182,7 +182,7 @@ One may have to add the option --timeout 9999999 when running in multiprocessor 
 
     assembleCoadd.py output/coadd_dir @patches_r.txt @AB2261_coadd_good_r.list
 
-In order to work, assembleCoadd needs a special entry in MegacamMapper.paf and a recent version of pipe_tasks (post DM-4305)
+In order to work, assembleCoadd needs a special entry in MegacamMapper.paf (DM-4430) and a recent version of pipe_tasks (post DM-4305)
 
 The following image corresponds to tract=0, patch=5,4
 
