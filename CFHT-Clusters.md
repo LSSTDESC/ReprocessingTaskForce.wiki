@@ -136,6 +136,7 @@ We create a configuration file:
 There are several possible mapping scheme and projection. This one looks reasonable.
 
 For some obscure reason we need to create the following link:
+
     cd output/calexp
     ln -s .. _parent
     cd ../.. 
