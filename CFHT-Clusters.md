@@ -149,7 +149,7 @@ Each tile in the skyMap is identified by a tract and a patch number
 
 ### Identify the list of tract, patch overlaping the region of interest
 
-   reportPatches.py output/coadd_dir --config raDecRange="260.8103, 32.27445, 260.9367, 32.5138" --id tract=0 patch=0,0 filter=r > patches.txt
+    reportPatches.py output/coadd_dir --config raDecRange="260.8103, 32.27445, 260.9367, 32.5138" --id tract=0 patch=0,0 filter=r > patches.txt
 
 the "--id tract=0 patch=0,0" is meaningless but mandatory (this will probably be improved in the future)
 
