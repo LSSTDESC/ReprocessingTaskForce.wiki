@@ -189,7 +189,7 @@ The following image corresponds to tract=0, patch=5,4
 
 ![patch 5,4](https://github.com/DarkEnergyScienceCollaboration/ReprocessingTaskForce/blob/master/doc/images/AB2261_coadd_r_5_4_example.png)
 
-Comparison of a galaxy found in patch=4,4:
+Comparison of a galaxy found in tract=1, patch=4,4:
 ![](https://github.com/DarkEnergyScienceCollaboration/ReprocessingTaskForce/blob/master/doc/images/sample_galaxy_cfht_4_4.png)
 
 to the same in SDSS:
