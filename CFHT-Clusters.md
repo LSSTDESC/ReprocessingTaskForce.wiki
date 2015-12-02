@@ -193,4 +193,5 @@ Comparison of a galaxy found in patch=4,4:
 ![](https://github.com/DarkEnergyScienceCollaboration/ReprocessingTaskForce/blob/master/doc/images/sample_galaxy_cfht_4_4.png)
 
 to the same in SDSS:
+
 ![](https://github.com/DarkEnergyScienceCollaboration/ReprocessingTaskForce/blob/master/doc/images/sample_galaxy_sdss_4_4.png)
