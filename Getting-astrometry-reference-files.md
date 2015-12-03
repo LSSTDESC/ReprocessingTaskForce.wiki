@@ -5,6 +5,7 @@ Such a large reference catalog may be difficult to handle on a laptop and it may
      get-healpix -N8 214.9 -- 52.7    # "--" is optional in this case but mandatory for a negative declination value
 
 Which will return:
+
     (RA, DEC) = (214.9, 52.7) degrees
     Healpix=165 in the XY scheme (bighp=2, x=4, y=5)
       healpix=74 in the RING scheme (ringnum=6, longind=14)
