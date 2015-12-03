@@ -10,3 +10,4 @@ The LSST DM documentation is maintained in [Confluence](https://confluence.lsstc
 
 ## References
 * [[Instruments]]
+* [[Bibliography]]
