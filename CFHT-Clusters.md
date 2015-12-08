@@ -39,7 +39,7 @@ in order to download them:
 
 ## Image reduction 
 
-The fist step of the image reduction in DM stack is the processCcd command line task. Assuming that the stack is installed according to the [[Installing the LSST DM stack and the related packages]] page, here are the steps to set up the directory structure and run processCcd:
+The fist step of the image reduction in DM stack is the `processCcd` command line task. Assuming that the stack is installed according to the [[Installing the LSST DM stack and the related packages]] page, here are the steps to set up the directory structure and run `processCcd`:
 
 ### Initial directory structure
     mkdir -p rawDownload/A2261
@@ -50,7 +50,7 @@ The fist step of the image reduction in DM stack is the processCcd command line 
     mkdir input
     echo 'lsst.obs.cfht.MegacamMapper' > input/_mapper    # Declare an instrument mapper for the DM butler
 
-The [butler](https://confluence.slac.stanford.edu/download/attachments/198087681/DM%20Boot%20Camp%20afw%2BButler.pdf?version=1&modificationDate=1446748005000&api=v2) is the DM component interacting with the data files
+The [butler](https://confluence.slac.stanford.edu/download/attachments/198087681/DM%20Boot%20Camp%20afw%2BButler.pdf?version=1&modificationDate=1446748005000&api=v2) is the DM component interacting with the data files.
     
 ### Set up images in a butler compatible directory structure
      setup pipe_tasks
@@ -78,11 +78,13 @@ The following setup should be issued once for all in the current shell:
     setup obs_cfht -k -t your_userid
     setup astrometry_net_data -k -t your_userid
 
+Then, processing is performed as follows:
+
     processCcd.py input --output output --id visit=806305 ccd=12 --configfile processConfig.py
 
 In this example, the script will process the images corresponding to CCD #12 of exposure #806305. The output catalogs will be created in the output directory following a structure compatible with the butler. 
 
-With stack v11_0 and depending on the exposure time, a crash is possible in the star selection routine used in the PSF determination. In this case, one should install the meas_algorithm package from the github master branch (see: [[Installing the LSST DM stack and the related packages]])
+With stack `v11_0` and depending on the exposure time, a crash is possible in the star selection routine used in the PSF determination. In this case, one should install the meas_algorithm package from the github master branch (see: [[Installing the LSST DM stack and the related packages]])
 
 In order to process several images in a single command, one can create a file containing the list of images as the following:
 
