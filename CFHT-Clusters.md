@@ -2,11 +2,17 @@
 
 CFHT images can be downloaded from the [cadc portal](http://www2.cadc-ccda.hia-iha.nrc-cnrc.gc.ca/en/search/?collection=CFHT&noexec=true#queryFormTab)
 
-Two download configuration files corresponding to Abell 1835 (14:01:02 - +02:48:44) and Abell 2261 (17:22:28 - +32:06:32) are available in [github](https://github.com/DarkEnergyScienceCollaboration/ReprocessingTaskForce/tree/master/datasets/cfht-clusters) 
+Some download configuration files are available on [github](https://github.com/DarkEnergyScienceCollaboration/ReprocessingTaskForce/tree/master/datasets/cfht-clusters)
 
-in order to download them:
+in order to download the data :
 
     wget --content-disposition -i FILE_NAME 
+
+|Cluster          | Ra      | Dec      | Filters | download file |
+|-----------------|---------|----------|---------|---------------|
+|A1835            |14:01:02 |+02:48:44 |g,r      |[download](https://github.com/DarkEnergyScienceCollaboration/ReprocessingTaskForce/blob/master/datasets/cfht-clusters/A1835wgetlist)
+|A2261            |17:22:28 |+32:06:32 |g,r      |[download](https://github.com/DarkEnergyScienceCollaboration/ReprocessingTaskForce/blob/master/datasets/cfht-clusters/A2261wgetlist)
+|MACSJ2243.3-0935 |22:43:21 |-09:35:43 |u,g,r,i,z|[download](https://github.com/DarkEnergyScienceCollaboration/ReprocessingTaskForce/blob/master/datasets/cfht-clusters/MACSJ2243.3-0935wget.list)
 
 ### Abell 2261
 
