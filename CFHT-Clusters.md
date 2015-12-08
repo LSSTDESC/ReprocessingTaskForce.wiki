@@ -73,13 +73,14 @@ The processConfig.py configuration file should be present in the working directo
 
 ### run processCcd.py
 
-The following setup shuld be issued once for all in the current shell:
+The following setup should be issued once for all in the current shell:
+
     setup obs_cfht -k -t your_userid
     setup astrometry_net_data -k -t your_userid
 
     processCcd.py input --output output --id visit=806305 ccd=12 --configfile processConfig.py
 
-This will process the images corresponding to the ccd #12 of the exposure #806305. The output catalogs will be created in the output directory following a structure compatible with the butler. 
+In this example, the script will process the images corresponding to CCD #12 of exposure #806305. The output catalogs will be created in the output directory following a structure compatible with the butler. 
 
 With stack v11_0 and depending on the exposure time, a crash is possible in the star selection routine used in the PSF determination. In this case, one should install the meas_algorithm package from the github master branch (see: [[Installing the LSST DM stack and the related packages]])
 
@@ -99,7 +100,7 @@ Then the command will be:
 
      processCcd.py input --output output @AB2261_good_r.list --configfile processConfig.py  --clobber-config -j 4
 
-the parameter -j 4 indicates that the task is going to use 4 processors (1 ccd / processor)
+the parameter `-j 4` indicates that the task is going to use 4 processors (1 CCD / processor)
 
 ### Astrometry
 
@@ -107,7 +108,7 @@ Two astrometry solvers are available. By default the LSST stack is using the alg
      
      from lsst.meas.astrom.anetAstrometry import ANetAstrometryTask
      root.calibrate.astrometry.retarget(ANetAstrometryTask)
-     root.calibrate.astrometry.solver.sipOrder=4     # Degree of the polynomial used for the sip distorsion
+     root.calibrate.astrometry.solver.sipOrder=4     # Degree of the polynomial used for the sip distortion
 
 In order to solve the Astrometry on Abell 2261, one should download the SDSS DR9 Healpix tiles #176 and 503 (see [[Getting astrometry reference files]])
 
@@ -151,15 +152,15 @@ Each tile in the skyMap is identified by a tract and a patch number
 
     reportPatches.py output/coadd_dir --config raDecRange="260.8103, 32.27445, 260.9367, 32.5138" --id tract=0 patch=0,0 filter=r > patches.txt
 
-the "--id tract=0 patch=0,0" is meaningless but mandatory (this will probably be improved in the future)
+the `--id tract=0 patch=0,0` is meaningless but mandatory (this will probably be improved in the future)
 
-Then we need to modify a little bit the patches.txt file:
+Then we need to modify a little bit the `patches.txt` file:
     
      sed -e 's/^/--id filter=r /' patches.txt > patches_r.txt
 
 ### Warp images to adjust them to the sky map patches
 
-    We create a file AB2261_good_r.list containing the following:
+    We create a file `AB2261_good_r.list` containing the following:
 
     --selectId filter=r  visit=806305 
     --selectId filter=r  visit=806306 
@@ -170,22 +171,22 @@ Then we need to modify a little bit the patches.txt file:
     --selectId filter=r  visit=806418 
     --selectId filter=r  visit=806419 
 
-and run the makeCoaddTemExp task:
+and run the `makeCoaddTemExp` task:
 
     makeCoaddTempExp.py output/calexp --output output/coadd_dir --id filter=r @patches_r.txt @AB2261_coadd_good_r.list -j 4
 
-This will create one warped image for each visit/ccd contributing to a each given patch/tract
+This will create one warped image for each visit/CCD contributing to a each given patch/tract.
 
-One may have to add the option --timeout 9999999 when running in multiprocessor mode (-j) in order to avoid a timeout error.
+One may have to add the option `--timeout 9999999` when running in multiprocessor mode (`-j`) in order to avoid a timeout error.
 
 
 ### Assembling the coadded images
 
     assembleCoadd.py output/coadd_dir @patches_r.txt @AB2261_coadd_good_r.list
 
-In order to work, assembleCoadd needs a special entry in MegacamMapper.paf (DM-4430) and a recent version of pipe_tasks (post DM-4305)
+In order to work, `assembleCoadd` needs a special entry in `MegacamMapper.paf` (DM-4430) and a recent version of `pipe_tasks` (post DM-4305).
 
-The following image corresponds to tract=0, patch=5,4
+The following image corresponds to tract=0, patch=5,4:
 
 ![patch 5,4](https://github.com/DarkEnergyScienceCollaboration/ReprocessingTaskForce/blob/master/doc/images/AB2261_coadd_r_5_4_example.png)
 
