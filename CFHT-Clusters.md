@@ -126,7 +126,7 @@ Coadding images requires several steps:
 
 ### Create a skymap
 
-The first thing is to determine the boundary in sidereal coordinates of the region of interest. For AB2261 this is : 260.8103, 32.2744, 260.9368, 32.5138.
+The first thing is to determine the boundary in sidereal coordinates of the region of interest. For AB2261 this is : 260.8103, 32.2744, 260.9368, 32.5138. ==> Warning : this is only the central part of the ROI
 
 We create a configuration file:
 
