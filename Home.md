@@ -4,6 +4,7 @@ This Wiki contains documentation, recipes and references related to the DESC Rep
 The LSST DM documentation is maintained in [Confluence](https://confluence.lsstcorp.org/display/DM/Data+Management+Home)
 * [[Installing the LSST DM Stack|Installing the LSST DM stack and the related packages]]
 * [[Getting astrometry reference files]]
+* [[Image Processing Guidelines]]
 
 ## Datasets
 * [[CFHT Clusters]]
