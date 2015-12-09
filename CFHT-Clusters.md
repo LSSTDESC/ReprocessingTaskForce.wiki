@@ -14,6 +14,8 @@ in order to download the data :
 |A2261            |17:22:28 |+32:06:32 |g,r      |[download](https://github.com/DarkEnergyScienceCollaboration/ReprocessingTaskForce/blob/master/datasets/cfht-clusters/A2261wgetlist)
 |MACSJ2243.3-0935 |22:43:21 |-09:35:43 |u,g,r,i,z|[download](https://github.com/DarkEnergyScienceCollaboration/ReprocessingTaskForce/blob/master/datasets/cfht-clusters/MACSJ2243.3-0935wget.list)
 
+Skymap boundary : 339.9160 -10.0012 340.9199 -8.9918
+
 ### Abell 2261
 
 |Visit  |Pos| Filter  | Remarks   |
