@@ -159,3 +159,7 @@ Comparison of a galaxy found in tract=1, patch=4,4:
 to the same in SDSS:
 
 ![](https://github.com/DarkEnergyScienceCollaboration/ReprocessingTaskForce/blob/master/doc/images/sample_galaxy_sdss_4_4.png)
+
+### Multiband Processing
+
+Detailed description of Multiband Processing is available [here](https://confluence.lsstcorp.org/display/DM/S15+Multi-Band+Coadd+Processing+Prototype)
