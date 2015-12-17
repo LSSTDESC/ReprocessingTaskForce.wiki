@@ -163,3 +163,10 @@ to the same in SDSS:
 ### Multiband Processing
 
 Detailed description of Multiband Processing is available [here](https://confluence.lsstcorp.org/display/DM/S15+Multi-Band+Coadd+Processing+Prototype)
+
+The successive steps of multiband processing are:
+
+* detectCoaddSources.py output/coadd_dir --id filter=u tract=0 patch=8,3
+* mergeCoaddDetections.py output/coadd_dir --id tract=1 patch=8,3 filter=u^g^r^i^z
+
+For mergeCoaddDetections we need to use tickets/DM-4686 of package obs_cfht
