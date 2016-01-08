@@ -175,4 +175,4 @@ For the multiband processing we need to use tickets/DM-4686 of package obs_cfht 
 
 The final step is the forcedPhotometry which can be run at the CCD level (forcedPhotCcd.py) or at the coadd level (forcedPhotCoadd.py). As of January 2016, it appears that the forcedPhotCcd task is not quite ready to be run efficiently. Jim Bosh is suggesting to run forcedPhotCoadd with CModel (photometry for extended objects) turned off until the latest change from HSC are included in the LSST branch.
 
-The galaxy shape measurement using meas_extensions_shapeHSM can be turned in the multiband processing.
+The galaxy shape measurement using meas_extensions_shapeHSM can be turned in the multiband processing. In order to do so, the meas_extensions_shapeHSM should be installed first following the special procedure described in [Installing the LSST DM stack and the related packages](#Installing-meas_extensions_shapeHSM)
