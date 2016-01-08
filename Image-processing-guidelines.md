@@ -169,5 +169,10 @@ The successive steps of multiband processing are:
 * detectCoaddSources.py output/coadd_dir --id filter=u tract=0 patch=8,3
 * mergeCoaddDetections.py output/coadd_dir --id tract=1 patch=8,3 filter=u^g^r^i^z
 * measureCoaddSources.py output/coadd_dir --id tract=1 patch=8,3 filter=z
+* mergeCoaddMeasurements.py output/coadd_dir --id tract=1 patch=8,3 filter=u^g^r^i^z
 
-For the multiband processing we need to use tickets/DM-4686 of package obs_cfht
+For the multiband processing we need to use tickets/DM-4686 of package obs_cfht in order to get an updated version of MegacamMapper.paf
+
+The final step is the forcedPhotometry which can be run at the CCD level (forcedPhotCcd.py) or at the coadd level (forcedPhotCoadd.py). As of January 2016, it appears that the forcedPhotCcd task is not quite ready to be run efficiently. Jim Bosh is suggesting to run forcedPhotCoadd with CModel (photometry for extended objects) turned off until the latest change from HSC are included in the LSST branch.
+
+The galaxy shape measurement using meas_extensions_shapeHSM can be turned in the multiband processing.
