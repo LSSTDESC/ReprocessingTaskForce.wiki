@@ -1,4 +1,4 @@
-The following guidelines have been written for the CFHT/Megacam instrument and the Abell 2261 dataset. Adapting them to another instrument or dataset is straightforward.
+The following guidelines have been written for the CFHT/Megacam instrument and the Abell 2261 dataset. Adapting them to another instrument or dataset should be straightforward.
 
 The fist step of the image reduction in DM stack is the `processCcd` command line task. Assuming that the stack is installed according to the [[Installing the LSST DM stack and the related packages]] page, here are the steps to set up the directory structure and run `processCcd`:
 
