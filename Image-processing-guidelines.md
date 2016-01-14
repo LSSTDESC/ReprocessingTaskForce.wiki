@@ -97,11 +97,17 @@ Then the command is:
 
     makeDiscreteSkyMap.py output --output output/coadd_dir @AB2261_good_r.list
 
-### Identify the list of tract, patch overlaping the region of interest
+### Identify the list of (tract,patch) overlaping the region of interest
 
-    reportPatches.py output/coadd_dir --config raDecRange="260.8103, 32.27445, 260.9367, 32.5138" --id tract=0 patch=0,0 filter=r > patches.txt
+From the makeDiscreteSkyMap.py output (see above):
 
-the `--id tract=0 patch=0,0` is meaningless but mandatory (this will probably be improved in the future)
+    makeDiscreteSkyMap: tract 0 has corners (261.562, 31.406), (259.395, 31.406), (259.372, 33.255), (261.584, 33.255) (RA, Dec deg) and 9 x 9 patches
+
+we need to get the coordinates of the lower left and upper right corners in order to pass them to the following command: 
+
+    reportPatches.py output/coadd_dir --config raDecRange="259.395, 31.406, 261.584, 33.255" --id tract=0 patch=0,0 filter=r > patches.txt
+
+* the `--id tract=0 patch=0,0` is meaningless but mandatory (this will probably be improved in the future)
 
 Then we need to modify a little bit the `patches.txt` file:
     
