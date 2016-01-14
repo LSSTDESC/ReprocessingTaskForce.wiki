@@ -111,6 +111,22 @@ then we run makeSkyMap:
 
 Each tile in the skyMap is identified by a tract and a patch number
 
+This step is now greatly simplified by the use of makeDiscreteSkyMap.py which is able to automatically detect the bounding box containing a set of images
+
+the configuration file is the following:
+    
+    config.skyMap.projection='TAN'
+
+    # dimensions of inner region of patches (x,y pixels)
+    config.skyMap.patchInnerDimensions=[4000, 4000]
+
+    # nominal pixel scale (arcsec/pixel) 
+    config.skyMap.pixelScale=0.185
+
+Then the command is:
+
+    makeDiscreteSkyMap.py output @AB2261_good_r.list
+
 ### Identify the list of tract, patch overlaping the region of interest
 
     reportPatches.py output/coadd_dir --config raDecRange="260.8103, 32.27445, 260.9367, 32.5138" --id tract=0 patch=0,0 filter=r > patches.txt
