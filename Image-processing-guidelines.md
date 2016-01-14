@@ -81,36 +81,6 @@ Coadding images requires several steps:
 
 ### Create a skymap
 
-The first thing is to determine the boundary in sidereal coordinates of the region of interest. For AB2261 this is : 260.8103, 32.2744, 260.9368, 32.5138. ==> Warning : this is only the central part of the ROI
-
-We create a configuration file:
-
-    cat > makeSkyMapConfig.py
-    config.skyMap = "discrete"
-    config.skyMap["discrete"].projection='TAN'
-    config.skyMap["discrete"].raList = [260.8103, 260.9368]
-    config.skyMap["discrete"].decList = [32.2744, 32.5138]
-    config.skyMap["discrete"].radiusList = [0.0, 0.0]
-    config.skyMap["discrete"].pixelScale = 0.185
-    config.skyMap["discrete"].patchBorder = 100
-    config.skyMap["discrete"].tractOverlap = 1.0
-    config.skyMap["discrete"].patchInnerDimensions=[4000, 4000]
-    ^D
-
-There are several possible mapping scheme and projection. This one looks reasonable.
-
-For some obscure reason we need to create the following link:
-
-    cd output/calexp
-    ln -s .. _parent
-    cd ../.. 
-
-then we run makeSkyMap:
-
-    makeSkyMap.py output/calexp --configfile makeSkyMapConfig.py --output output/coadd_dir
-
-Each tile in the skyMap is identified by a tract and a patch number
-
 This step is now greatly simplified by the use of makeDiscreteSkyMap.py which is able to automatically detect the bounding box containing a set of images
 
 the configuration file is the following:
