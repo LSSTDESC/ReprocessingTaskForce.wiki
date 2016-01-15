@@ -95,7 +95,7 @@ the configuration file is the following:
 
 Then the command is:
 
-    makeDiscreteSkyMap.py output --output output/coadd_dir @AB2261_good_r.list
+    makeDiscreteSkyMap.py output --output output/coadd_dir @AB2261_good_r.list --configfile makeSkyMapConfig.py
 
 ### Identify the list of (tract,patch) overlaping the region of interest
 
