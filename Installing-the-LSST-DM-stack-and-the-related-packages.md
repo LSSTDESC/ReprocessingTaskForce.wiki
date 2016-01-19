@@ -44,6 +44,7 @@ The meas_extensions_shapeHSM package installation is not straight forward as it 
     cd tmv0.72
     scons install PREFIX=$SOME_DIR/my_packages/tmv
     eups declare -r . -t your_login_name
+    setup tmv -t you_login_name
 
 ### Installing galsim
 
@@ -56,6 +57,7 @@ The meas_extensions_shapeHSM package installation is not straight forward as it 
     cd ../..
     cp -r upstream/GalSim/include include
     eups declare -r . -t your_login_name
+    setup GalSim -t tour_login_name
 
 ### Installing meas_extensions_shapeHSM
 
