@@ -11,4 +11,4 @@
 
 ## Technicalities
 
-* [Measure of flux and magnitude in SDSS](https://www.sdss3.org/dr10/algorithms/magnitudes.php) - Several LSST algorithm are directly derived from SDSS ones
+* [Measure of flux and magnitude in SDSS](https://www.sdss3.org/dr10/algorithms/magnitudes.php) (Several LSST algorithm are directly derived from SDSS ones)
