@@ -43,6 +43,7 @@ The meas_extensions_shapeHSM package installation is not straight forward as it 
     tar -xvzf tmv0.72.tar.gz
     cd tmv0.72
     scons install PREFIX=$SOME_DIR/my_packages/tmv
+    cd ../..
     eups declare -r . -t your_login_name
     setup tmv -t you_login_name
 
