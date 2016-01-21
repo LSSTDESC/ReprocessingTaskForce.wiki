@@ -68,3 +68,4 @@ The meas_extensions_shapeHSM package installation is not straight forward as it 
     setup -k -r .
     scons opt=3
     eups declare -r . -t your_login_name
+    setup meas_extensions_shapeHSM -t boutigny
