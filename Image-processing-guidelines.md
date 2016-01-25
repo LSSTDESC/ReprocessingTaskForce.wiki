@@ -30,7 +30,23 @@ The processConfig.py configuration file should be present in the working directo
      root.calibrate.photocal.applyColorTerms=True
      root.calibrate.photocal.badFlags=['base_PixelFlags_flag_edge', 'base_PixelFlags_flag_interpolated', 'base_PixelFlags_flag_saturated', 'base_PixelFlags_flag_crCenter']
 
+    from lsst.meas.astrom.anetAstrometry import ANetAstrometryTask
+    config.calibrate.astrometry.retarget(ANetAstrometryTask)
+    config.calibrate.astrometry.solver.sipOrder=3
+
+    # use Chebyshev background estimation
+    config.calibrate.background.useApprox=True
+    config.calibrate.detection.background.useApprox=True
+    config.calibrate.background.binSize = 128
+    config.calibrate.background.undersampleStyle = 'REDUCE_INTERP_ORDER'
+    config.calibrate.detection.background.binSize = 128
+    config.calibrate.detection.background.undersampleStyle='REDUCE_INTERP_ORDER'
+    config.detection.background.binSize = 128
+    config.detection.background.undersampleStyle = 'REDUCE_INTERP_ORDER'
+
     ^D
+
+The block related to the Chebychev background estimation is important to get a good background handling while coadding images
 
 ### run processCcd.py
 
@@ -128,8 +144,11 @@ Then we need to modify a little bit the `patches.txt` file:
 
 and run the `makeCoaddTemExp` task:
 
-    makeCoaddTempExp.py output/calexp --output output/coadd_dir --id filter=r @patches_r.txt @AB2261_coadd_good_r.list -j 4
+    makeCoaddTempExp.py output/calexp --output output/coadd_dir --id filter=r @patches_r.txt @AB2261_coadd_good_r.list --configfile makeCoaddTempExpConfig.py -j 4
 
+the makeCoaddTemExpConfig.py file should contain the folllowing:
+
+    config.bgSubtracted=True
 This will create one warped image for each visit/CCD contributing to a each given patch/tract.
 
 One may have to add the option `--timeout 9999999` when running in multiprocessor mode (`-j`) in order to avoid a timeout error.
@@ -137,7 +156,12 @@ One may have to add the option `--timeout 9999999` when running in multiprocesso
 
 ### Assembling the coadded images
 
-    assembleCoadd.py output/coadd_dir @patches_r.txt @AB2261_coadd_good_r.list
+    assembleCoadd.py output/coadd_dir @patches_r.txt @AB2261_coadd_good_r.list --config assembleCoaddConfig.py
+
+where the assembleCoaddConfig.py file should contain the following entries:
+
+    config.badMaskPlanes = ("BAD", "EDGE", "SAT", "INTRP", "NO_DATA",)
+    config.doMatchBackgrounds = False
 
 In order to work, `assembleCoadd` needs a special entry in `MegacamMapper.paf` (DM-4430) and a recent version of `pipe_tasks` (post DM-4305).
 
