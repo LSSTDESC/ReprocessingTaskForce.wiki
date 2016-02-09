@@ -30,21 +30,21 @@ The processConfig.py configuration file should be present in the working directo
      root.calibrate.photocal.applyColorTerms=True
      root.calibrate.photocal.badFlags=['base_PixelFlags_flag_edge', 'base_PixelFlags_flag_interpolated', 'base_PixelFlags_flag_saturated', 'base_PixelFlags_flag_crCenter']
 
-    from lsst.meas.astrom.anetAstrometry import ANetAstrometryTask
-    config.calibrate.astrometry.retarget(ANetAstrometryTask)
-    config.calibrate.astrometry.solver.sipOrder=3
+     from lsst.meas.astrom.anetAstrometry import ANetAstrometryTask
+     config.calibrate.astrometry.retarget(ANetAstrometryTask)
+     config.calibrate.astrometry.solver.sipOrder=3
 
-    # use Chebyshev background estimation
-    config.calibrate.background.useApprox=True
-    config.calibrate.detection.background.useApprox=True
-    config.calibrate.background.binSize = 128
-    config.calibrate.background.undersampleStyle = 'REDUCE_INTERP_ORDER'
-    config.calibrate.detection.background.binSize = 128
-    config.calibrate.detection.background.undersampleStyle='REDUCE_INTERP_ORDER'
-    config.detection.background.binSize = 128
-    config.detection.background.undersampleStyle = 'REDUCE_INTERP_ORDER'
+     # use Chebyshev background estimation
+     config.calibrate.background.useApprox=True
+     config.calibrate.detection.background.useApprox=True
+     config.calibrate.background.binSize = 128
+     config.calibrate.background.undersampleStyle = 'REDUCE_INTERP_ORDER'
+     config.calibrate.detection.background.binSize = 128
+     config.calibrate.detection.background.undersampleStyle='REDUCE_INTERP_ORDER'
+     config.detection.background.binSize = 128
+     config.detection.background.undersampleStyle = 'REDUCE_INTERP_ORDER'
 
-    ^D
+     ^D
 
 The block related to the Chebychev background estimation is important to get a good background handling while coadding images
 
