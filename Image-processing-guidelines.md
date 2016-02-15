@@ -144,7 +144,7 @@ Then we need to modify a little bit the `patches.txt` file:
 
 and run the `makeCoaddTemExp` task:
 
-    makeCoaddTempExp.py output/calexp --output output/coadd_dir --id filter=r @patches_r.txt @AB2261_coadd_good_r.list --configfile makeCoaddTempExpConfig.py -j 4
+    makeCoaddTempExp.py output --output output/coadd_dir --id filter=r @patches_r.txt @AB2261_coadd_good_r.list --configfile makeCoaddTempExpConfig.py -j 4
 
 the makeCoaddTemExpConfig.py file should contain the folllowing:
 
