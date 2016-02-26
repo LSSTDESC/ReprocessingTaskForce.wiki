@@ -187,8 +187,18 @@ The successive steps of multiband processing are:
 * measureCoaddSources.py output/coadd_dir --id tract=1 patch=8,3 filter=z
 * mergeCoaddMeasurements.py output/coadd_dir --id tract=1 patch=8,3 filter=u^g^r^i^z
 
-For the multiband processing we need to use tickets/DM-4686 of package obs_cfht in order to get an updated version of MegacamMapper.paf
+For the multiband processing we need to use tickets/DM-4686 of package obs_cfht in order to get an updated version of MegacamMapper.paf (necessary to get the proper definitions multiband specific butler data types)
 
-The final step is the forcedPhotometry which can be run at the CCD level (forcedPhotCcd.py) or at the coadd level (forcedPhotCoadd.py). As of January 2016, it appears that the forcedPhotCcd task is not quite ready to be run efficiently. Jim Bosh is suggesting to run forcedPhotCoadd with CModel (photometry for extended objects) turned off until the latest change from HSC are included in the LSST branch.
+The final step is the forcedPhotometry which can be run at the CCD level (forcedPhotCcd.py) or at the coadd level (forcedPhotCoadd.py). 
 
-The galaxy shape measurement using meas_extensions_shapeHSM can be turned in the multiband processing. In order to do so, the meas_extensions_shapeHSM should be installed first following the special procedure described [here](https://github.com/DarkEnergyScienceCollaboration/ReprocessingTaskForce/wiki/Installing-the-LSST-DM-stack-and-the-related-packages#installing-meas_extensions_shapehsm)
+* As of January 2016, it appears that the forcedPhotCcd task is not quite ready to be run efficiently. Jim Bosh is suggesting to run forcedPhotCoadd with CModel (photometry for extended objects) turned off until the latest change from HSC are included in the LSST branch.
+* February 2016 update: the HSC modified CModel is apparently available in DM-4768
+
+CModel should be turned on in measureCoaddSources.py using the following parameters:
+
+    import lsst.meas.modelfit
+    import lsst.shapelet
+    config.measurement.plugins.names |= ["modelfit_ShapeletPsfApprox", "modelfit_CModel"]
+
+The galaxy shape measurement using meas_extensions_shapeHSM can be turned on in the multiband processing. In order to do so, the meas_extensions_shapeHSM should be installed first following the special procedure described [here](https://github.com/DarkEnergyScienceCollaboration/ReprocessingTaskForce/wiki/Installing-the-LSST-DM-stack-and-the-related-packages#installing-meas_extensions_shapehsm)
+* As of February 2016, meas_extensions_shapeHSM is broken (core dump)
