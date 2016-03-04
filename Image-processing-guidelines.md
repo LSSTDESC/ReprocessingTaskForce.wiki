@@ -202,3 +202,6 @@ CModel should be turned on in measureCoaddSources.py using the following paramet
 
 The galaxy shape measurement using meas_extensions_shapeHSM can be turned on in the multiband processing. In order to do so, the meas_extensions_shapeHSM should be installed first following the special procedure described [here](https://github.com/DarkEnergyScienceCollaboration/ReprocessingTaskForce/wiki/Installing-the-LSST-DM-stack-and-the-related-packages#installing-meas_extensions_shapehsm)
 * As of February 2016, meas_extensions_shapeHSM is broken (core dump)
+
+Color diagram of galaxy candidates from patch 2,3 of MACSJ2243.3-0935 with galaxy magnitude determined by the CModel fit
+![MACSJ2243.3-0935](https://github.com/DarkEnergyScienceCollaboration/ReprocessingTaskForce/blob/master/doc/images/colorDiag.png) 
