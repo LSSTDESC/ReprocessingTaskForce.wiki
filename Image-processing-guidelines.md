@@ -1,6 +1,8 @@
-The following guidelines have been written for the CFHT/Megacam instrument and the Abell 2261 dataset. Adapting them to another instrument or dataset should be straightforward.
+The following guidelines have been written for the CFHT/Megacam instrument and the Abell 2261 / MACJ2243.3-0935 galaxy cluster datasets. Adapting them to another instrument or dataset should be straightforward.
 
 The fist step of the image reduction in DM stack is the `processCcd` command line task. Assuming that the stack is installed according to the [[Installing the LSST DM stack and the related packages]] page, here are the steps to set up the directory structure and run `processCcd`:
+
+* Note : The following instructions have been updated to be compatible with recent (April 2016) stack versions 
 
 ### Initial directory structure
     mkdir -p rawDownload/A2261
@@ -22,28 +24,32 @@ The [butler](https://confluence.slac.stanford.edu/download/attachments/198087681
 The processConfig.py configuration file should be present in the working directory. It contains the list of customized configuration parameters. A working initial list can be created in the following way:
 
     cat > processConfig.py
-     root.calibrate.repair.cosmicray.nCrPixelMax=1000000
+    # Do not apply the brighter fatter correction
+    config.isr.doBrighterFatter=False
+    config.charImage.repair.cosmicray.nCrPixelMax=1000000
+    config.charImage.astrometry.refObjLoader.filterMap = { 'i2': 'i'}
 
-     root.calibrate.photocal.fluxField='base_CircularApertureFlux_6_0_flux'
-     root.calibrate.photocal.magLimit=22.0
-     root.calibrate.photocal.photoCatName="e2v"
-     root.calibrate.photocal.applyColorTerms=True
-     root.calibrate.photocal.badFlags=['base_PixelFlags_flag_edge', 'base_PixelFlags_flag_interpolated', 'base_PixelFlags_flag_saturated', 'base_PixelFlags_flag_crCenter']
+    import lsst.pipe.tasks.colorterms
+    config.calibrate.photoCal.colorterms.data['e2v'].data['i2']=lsst.pipe.tasks.colorterms.Colorterm()
+    config.calibrate.photoCal.colorterms.data['e2v'].data['i2'].c2=0.0
+    config.calibrate.photoCal.colorterms.data['e2v'].data['i2'].c1=0.085
+    config.calibrate.photoCal.colorterms.data['e2v'].data['i2'].c0=0.0
+    config.calibrate.photoCal.colorterms.data['e2v'].data['i2'].primary='i'
+    config.calibrate.photoCal.colorterms.data['e2v'].data['i2'].secondary='r'
 
-     from lsst.meas.astrom.anetAstrometry import ANetAstrometryTask
-     config.calibrate.astrometry.retarget(ANetAstrometryTask)
-     config.calibrate.astrometry.solver.sipOrder=3
+    # The following should be included for u filter in order to lower the source detection threshold
+    config.charImage.detectAndMeasure.detection.includeThresholdMultiplier=1.0
 
-     # use Chebyshev background estimation
-     config.calibrate.background.useApprox=True
-     config.calibrate.detection.background.useApprox=True
-     config.calibrate.background.binSize = 128
-     config.calibrate.background.undersampleStyle = 'REDUCE_INTERP_ORDER'
-     config.calibrate.detection.background.binSize = 128
-     config.calibrate.detection.background.undersampleStyle='REDUCE_INTERP_ORDER'
-     config.detection.background.binSize = 128
-     config.detection.background.undersampleStyle = 'REDUCE_INTERP_ORDER'
-
+    # use Chebyshev background estimation
+    config.charImage.background.useApprox=True
+    config.charImage.detectAndMeasure.detection.background.binSize=128
+    config.charImage.detectAndMeasure.detection.background.useApprox=True
+    config.charImage.background.binSize = 128
+    config.charImage.background.undersampleStyle = 'REDUCE_INTERP_ORDER'
+    config.charImage.detectAndMeasure.detection.background.binSize = 128
+    config.charImage.detectAndMeasure.detection.background.undersampleStyle='REDUCE_INTERP_ORDER'
+    config.charImage.detectAndMeasure.detection.background.binSize = 128
+    config.charImage.detectAndMeasure.detection.background.undersampleStyle = 'REDUCE_INTERP_ORDER'
      ^D
 
 The block related to the Chebychev background estimation is important to get a good background handling while coadding images
@@ -182,17 +188,12 @@ Detailed description of Multiband Processing is available [here](https://conflue
 
 The successive steps of multiband processing are:
 
-* detectCoaddSources.py output/coadd_dir --id filter=u tract=0 patch=8,3
-* mergeCoaddDetections.py output/coadd_dir --id tract=1 patch=8,3 filter=u^g^r^i^z
-* measureCoaddSources.py output/coadd_dir --id tract=1 patch=8,3 filter=z
-* mergeCoaddMeasurements.py output/coadd_dir --id tract=1 patch=8,3 filter=u^g^r^i^z
-
-For the multiband processing we need to use tickets/DM-4686 of package obs_cfht in order to get an updated version of MegacamMapper.paf (necessary to get the proper definitions multiband specific butler data types)
+* detectCoaddSources.py output/coadd_dir --output output/coadd_dir --id filter=u tract=0 patch=8,3
+* mergeCoaddDetections.py output/coadd_dir --output output/coadd_dir --id tract=1 patch=8,3 filter=u^g^r^i^z
+* measureCoaddSources.py output/coadd_dir --output output/coadd_dir--id tract=1 patch=8,3 filter=z
+* mergeCoaddMeasurements.py output/coadd_dir --output output/coadd_dir--id tract=1 patch=8,3 filter=u^g^r^i^z
 
 The final step is the forcedPhotometry which can be run at the CCD level (forcedPhotCcd.py) or at the coadd level (forcedPhotCoadd.py). 
-
-* As of January 2016, it appears that the forcedPhotCcd task is not quite ready to be run efficiently. Jim Bosh is suggesting to run forcedPhotCoadd with CModel (photometry for extended objects) turned off until the latest change from HSC are included in the LSST branch.
-* February 2016 update: the HSC modified CModel is apparently available in DM-4768
 
 CModel should be turned on in measureCoaddSources.py using the following parameters:
 
@@ -201,7 +202,6 @@ CModel should be turned on in measureCoaddSources.py using the following paramet
     config.measurement.plugins.names |= ["modelfit_ShapeletPsfApprox", "modelfit_CModel"]
 
 The galaxy shape measurement using meas_extensions_shapeHSM can be turned on in the multiband processing. In order to do so, the meas_extensions_shapeHSM should be installed first following the special procedure described [here](https://github.com/DarkEnergyScienceCollaboration/ReprocessingTaskForce/wiki/Installing-the-LSST-DM-stack-and-the-related-packages#installing-meas_extensions_shapehsm)
-* As of February 2016, meas_extensions_shapeHSM is broken (core dump)
 
 First look to the color diagram of galaxy candidates from patch 2,3 of MACSJ2243.3-0935 with galaxy magnitude determined by the CModel fit
 ![MACSJ2243.3-0935](https://github.com/DarkEnergyScienceCollaboration/ReprocessingTaskForce/blob/master/doc/images/colorDiag.png) 
