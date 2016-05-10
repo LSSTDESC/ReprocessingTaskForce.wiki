@@ -5,3 +5,4 @@
 * Outputfiles:
     + calexps: /sps/lsst/data/CFHT/D3/output/calexp
     + sources: /sps/lsst/data/CFHT/D3/output/src
+* To have more info (concerning a channel, or to get the list of images that crashed), you may use the GUI appearing after launching (on ccin2p3 only): python 
