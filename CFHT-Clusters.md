@@ -13,6 +13,7 @@ in order to download the data :
 |A1835            |14:01:02 |+02:48:44 |g,r      |[download](https://github.com/DarkEnergyScienceCollaboration/ReprocessingTaskForce/blob/master/datasets/cfht-clusters/A1835wgetlist)
 |A2261            |17:22:28 |+32:06:32 |g,r      |[download](https://github.com/DarkEnergyScienceCollaboration/ReprocessingTaskForce/blob/master/datasets/cfht-clusters/A2261wgetlist)
 |MACSJ2243.3-0935 |22:43:21 |-09:35:43 |u,g,r,i,z|[download](https://github.com/DarkEnergyScienceCollaboration/ReprocessingTaskForce/blob/master/datasets/cfht-clusters/MACSJ2243.3-0935wget.list)
+|CL0016+16        |00:18:33 | 16:26:13|u,g,r,i,z|[download](https://github.com/DarkEnergyScienceCollaboration/ReprocessingTaskForce/blob/master/datasets/cfht-clusters/CL0016%2B16wget.list)
 
 ### MACSJ2243.3-0935
 
