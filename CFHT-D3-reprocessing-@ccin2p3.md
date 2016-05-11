@@ -10,4 +10,4 @@
 
 
 ### Coaddition
-## Creating a Skymap 
+* Creating a Skymap 
