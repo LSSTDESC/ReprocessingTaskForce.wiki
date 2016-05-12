@@ -1,7 +1,7 @@
 
 ### Calibrated Exposures (processCcd.py)
 * software : 
-   + stack tag b1556 [setup file]()
+   + stack tag b1556 [setup file](https://github.com/DarkEnergyScienceCollaboration/ReprocessingTaskForce/tree/master/doc/scripts/processCcd/setup_processCcd.sh)
    + configuration file: [processConfig.py] (https://github.com/DarkEnergyScienceCollaboration/ReprocessingTaskForce/tree/master/doc/scripts/processCcd/processConfig.py) (g,r,i,z), [processConfig_u.py] (https://github.com/DarkEnergyScienceCollaboration/ReprocessingTaskForce/tree/master/doc/scripts/processCcd/processConfig_u.py) (u)
    + script for production: [run.py](https://github.com/DarkEnergyScienceCollaboration/ReprocessingTaskForce/tree/master/doc/scripts/processCcd/run.py)
 * Lists of images processed: [u] (https://github.com/DarkEnergyScienceCollaboration/ReprocessingTaskForce/tree/master/doc/txt/List_raw_u_new.txt) [g](https://github.com/DarkEnergyScienceCollaboration/ReprocessingTaskForce/tree/master/doc/txt/List_raw_g_new.txt) [r](https://github.com/DarkEnergyScienceCollaboration/ReprocessingTaskForce/tree/master/doc/txt/List_raw_r_new.txt) [i](https://github.com/DarkEnergyScienceCollaboration/ReprocessingTaskForce/tree/master/doc/txt/List_raw_i_new.txt) [z](https://github.com/DarkEnergyScienceCollaboration/ReprocessingTaskForce/tree/master/doc/txt/List_raw_z_new.txt)
