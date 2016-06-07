@@ -12,3 +12,4 @@
 ## Technicalities
 
 * [Measure of flux and magnitude in SDSS](https://www.sdss3.org/dr10/algorithms/magnitudes.php) (Several LSST algorithm are directly derived from SDSS ones)
+* [Megacam filters](http://www.cadc-ccda.hia-iha.nrc-cnrc.gc.ca/en/megapipe/docs/filt.html)
