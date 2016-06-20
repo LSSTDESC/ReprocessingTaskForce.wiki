@@ -15,7 +15,7 @@
 
 ### Coaddition
 * Creating a Skymap
-  + makeDiscreteSkyMap.py _parent/output --output _parent/output/coadd_dir @r.list --configfile makeSkyMapConfig.py
+  + makeDiscreteSkyMap.py _parent/output --output _parent/output/coadd_dir @r.list --configfile [makeSkyMapConfig.py](https://github.com/DarkEnergyScienceCollaboration/ReprocessingTaskForce/master/doc/scripts/makeDiscreteSkyMap/makeSkyMapConfig.py)
   + r.list : list of images (r band) used at the processCcd stage
   + output file of makeDiscreteSkyMap.py
  
