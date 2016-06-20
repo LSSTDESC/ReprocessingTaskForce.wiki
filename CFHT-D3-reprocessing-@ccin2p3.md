@@ -23,3 +23,5 @@
   + [output file](https://github.com/DarkEnergyScienceCollaboration/ReprocessingTaskForce/tree/master/doc/txt/output_reportPatches.txt)
   + List of [patches](https://github.com/DarkEnergyScienceCollaboration/ReprocessingTaskForce/tree/master/doc/txt/patches.txt)
   + Modification of the list of patches : sed -e 's/^/--id filter=r /' patches.txt > [patches_r.txt](https://github.com/DarkEnergyScienceCollaboration/ReprocessingTaskForce/tree/master/doc/txt/patches_r.txt)
+* Adjust images to the sky map patches
+  + makeCoaddTempExp.py _parent/output --output _parent/output/coadd_dir --id filter=r @patches_r.txt @r.list --configfile [makeCoaddTempExpConfig.py](https://github.com/DarkEnergyScienceCollaboration/ReprocessingTaskForce/tree/master/doc/scripts/makeCoaddTempExp/makeCoaddTempExpConfig.py) -j 4
