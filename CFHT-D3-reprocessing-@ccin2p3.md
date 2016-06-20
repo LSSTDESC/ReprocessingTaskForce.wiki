@@ -20,4 +20,6 @@
   + [output file](https://github.com/DarkEnergyScienceCollaboration/ReprocessingTaskForce/tree/master/doc/txt/output_makeDiscreteSkyMap.txt) of makeDiscreteSkyMap.py
 * Identify the list of (tract,patch) overlaping the region of interest
   + reportPatches.py _parent/output/coadd_dir --config raDecRange="211.888, 50.839, 217.497, 54.123" --id tract=0 patch=0,0 filter=r > patches.txt
+  + [output file](https://github.com/DarkEnergyScienceCollaboration/ReprocessingTaskForce/tree/master/doc/txt/output_reportPatches.txt)
+  + List of [patches](https://github.com/DarkEnergyScienceCollaboration/ReprocessingTaskForce/tree/master/doc/txt/patches.txt)
  
