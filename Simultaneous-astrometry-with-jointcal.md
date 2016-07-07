@@ -1,0 +1,15 @@
+The jointcal package allows to simultaneously fit an astrometric solution on a set of overlapping images plus an external reference catalog. jointcal is using the WCS from the calibrated exposures (calexp) computed by the processCcd task and is producing a set of updated WCS which can in turn be used as input for image coaddition.
+
+## Installing joincal
+
+    cd .../my_packages
+    git clone https://github.com/lsst/jointcal.git
+    git clone https://github.com/lsst/jointcal_cholmod.git
+    cd jointcal_cholmod
+    setup -k -r .
+    scons opt=3
+    eups declare -r . -t your_username
+    cd ../jointcal
+    setup -k -r .
+    scons opt=3
+    eups declare -r . -t your_username
