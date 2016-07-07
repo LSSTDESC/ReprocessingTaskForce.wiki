@@ -18,4 +18,8 @@ We need to install jointcal itself and its interface to the sparse matrix algebr
 
 ## Running jointcal
 
-    jointcal.py output --output output 
+    jointcal.py output --output output/coadd_dir @filter.list --config sourceFluxField="base_CircularApertureFlux_17_0"
+
+where the sourceFluxField configuration parameter corresponds to one of the aperture photometry available in the calexp source catalog and filter.list contains the list of visits to be considered for a given filter. 
+
+jointcal is automatically running on every visit/ccd entering in a given tract
