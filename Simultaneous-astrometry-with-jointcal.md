@@ -22,4 +22,4 @@ We need to install jointcal itself and its interface to the sparse matrix algebr
 
 where the sourceFluxField configuration parameter corresponds to one of the aperture photometry available in the calexp source catalog and filter.list contains the list of visits to be considered for a given filter. 
 
-jointcal is automatically running on every visit/ccd entering in a given tract
+jointcal is automatically running on every visit/ccd entering in a given tract and present in the filter.list file. A different set of updated WCS will be generated for each tract.
