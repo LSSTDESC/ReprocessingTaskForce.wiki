@@ -9,7 +9,7 @@
 * Lists of Bads (as of 2016/07/12): [u](https://github.com/DarkEnergyScienceCollaboration/ReprocessingTaskForce/tree/master/doc/txt/Bads_processCcd_u.txt) [g](https://github.com/DarkEnergyScienceCollaboration/ReprocessingTaskForce/tree/master/doc/txt/Bads_processCcd_g.txt) [r](https://github.com/DarkEnergyScienceCollaboration/ReprocessingTaskForce/tree/master/doc/txt/Bads_processCcd_r.txt) [i](https://github.com/DarkEnergyScienceCollaboration/ReprocessingTaskForce/tree/master/doc/txt/Bads_processCcd_i.txt) [z](https://github.com/DarkEnergyScienceCollaboration/ReprocessingTaskForce/tree/master/doc/txt/Bads_processCcd_z.txt)
 * Output files:
     + calexps: /sps/lsst/data/CFHT/D3/output/calexp -> size ~ 8.5T
-    + sources: /sps/lsst/data/CFHT/D3/output/src -> size ~ 668G
+    + sources: /sps/lsst/data/CFHT/D3/output/src -> size ~ 761G
 * To have more info (concerning a channel, or to get the list of images that crashed), you may use the GUI appearing after launching (@ccin2p3 only): python /sps/lsst/dev/lsstprod/CFHT/D3/utils/Production_Status/processCcd/processCcdgui.py
 
 
