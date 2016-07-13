@@ -22,4 +22,18 @@ We need to install jointcal itself and its interface to the sparse matrix algebr
 
 where the sourceFluxField configuration parameter corresponds to one of the aperture photometry available in the calexp source catalog and filter.list contains the list of visits to be considered for a given filter. 
 
-jointcal is automatically running on every visit/ccd entering in a given tract and present in the filter.list file. A different set of updated WCS will be generated for each tract.
+jointcal is automatically running on every visit/ccd entering in a given tract and present in the filter.list file. A different set of updated WCS will be generated for each tract and will be persisted through the butler mechanisms. 
+
+## Co-adding using the WCS genetrated by jointcal
+
+    jointcalCoadd.py output --output output/coadd_dir @patch.list @filter.list --configfile jointcalCoaddConfig.py
+
+where jointcalCoaddConfig.py contains the following configuration parameters:
+
+    config.bgSubtracted=True
+    config.doApplyUberCal=True
+
+filter.list contains the list of visits to be taken into account for a given filter (--id visit=xxxxx) and @patch.list contains the list of patches to be coadded (--id filter=a tract=x patch=y,z)
+
+jointcalCoadd.py has the exact same functionality as makeCoaddTempExp, the only difference is that it is using the WCS computed by jointcal.py 
+ 
