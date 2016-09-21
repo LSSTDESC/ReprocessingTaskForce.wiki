@@ -33,7 +33,7 @@ we then need to setup the configuration file andConfig.py in the following way:
 
     ^D
 
-get_healpix is in the bin directory of the astrometry_net package which is coming with the DM stack distribution.
+get-healpix is in the bin directory of the astrometry_net package which is coming with the DM stack distribution.
 
 In order to check if there are reference stars in a catalog file, one can use the search-index utility:
 
