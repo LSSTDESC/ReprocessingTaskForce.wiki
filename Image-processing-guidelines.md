@@ -24,32 +24,51 @@ The [butler](https://confluence.slac.stanford.edu/download/attachments/198087681
 The processConfig.py configuration file should be present in the working directory. It contains the list of customized configuration parameters. A working initial list can be created in the following way:
 
     cat > processConfig.py
-    # Do not apply the brighter fatter correction
+    # Apply the brighter fatter correction
     config.isr.doBrighterFatter=False
+
     config.charImage.repair.cosmicray.nCrPixelMax=1000000
-    config.charImage.astrometry.refObjLoader.filterMap = { 'i2': 'i'}
+
+    # Use psfex instead of pca
+    import lsst.meas.extensions.psfex.psfexPsfDeterminer
+    config.charImage.measurePsf.psfDeterminer.name='psfex'
+
+    # Uncomment the following lines if you want to use astrometry.net instead of the default stack astrometry
+    #from lsst.meas.astrom.anetAstrometry import ANetAstrometryTask
+    #config.calibrate.astrometry.retarget(ANetAstrometryTask)
+    #config.calibrate.astrometry.solver.sipOrder=3
+
+    config.charImage.astrometry.matcher.minSnr=10.0
+    config.calibrate.astrometry.matcher.minSnr=10.0
+    config.charImage.astrometry.wcsFitter.order=4
+    config.calibrate.astrometry.wcsFitter.order=4
+
+    config.charImage.refObjLoader.filterMap = { 'i2': 'i'}
+    #config.calibrate.astrometry.solver.filterMap={ 'i2': 'i'}
+
+    config.calibrate.deblend.maxFootprintSize=2500
 
     import lsst.pipe.tasks.colorterms
     config.calibrate.photoCal.colorterms.data['e2v'].data['i2']=lsst.pipe.tasks.colorterms.Colorterm()
     config.calibrate.photoCal.colorterms.data['e2v'].data['i2'].c2=0.0
-    config.calibrate.photoCal.colorterms.data['e2v'].data['i2'].c1=0.085
+    config.calibrate.photoCal.colorterms.data['e2v'].data['i2'].c1=0.003
     config.calibrate.photoCal.colorterms.data['e2v'].data['i2'].c0=0.0
     config.calibrate.photoCal.colorterms.data['e2v'].data['i2'].primary='i'
     config.calibrate.photoCal.colorterms.data['e2v'].data['i2'].secondary='r'
 
-    # The following should be included for u filter in order to lower the source detection threshold
-    config.charImage.detectAndMeasure.detection.includeThresholdMultiplier=1.0
+   # The following should be included for u filter in order to lower the source detection threshold
+   # config.charImage.detection.includeThresholdMultiplier=1.0
 
-    # use Chebyshev background estimation
-    config.charImage.background.useApprox=True
-    config.charImage.detectAndMeasure.detection.background.binSize=128
-    config.charImage.detectAndMeasure.detection.background.useApprox=True
-    config.charImage.background.binSize = 128
-    config.charImage.background.undersampleStyle = 'REDUCE_INTERP_ORDER'
-    config.charImage.detectAndMeasure.detection.background.binSize = 128
-    config.charImage.detectAndMeasure.detection.background.undersampleStyle='REDUCE_INTERP_ORDER'
-    config.charImage.detectAndMeasure.detection.background.binSize = 128
-    config.charImage.detectAndMeasure.detection.background.undersampleStyle = 'REDUCE_INTERP_ORDER'
+   # use Chebyshev background estimation
+   config.charImage.background.useApprox=True
+   config.charImage.detection.background.binSize=128
+   config.charImage.detection.background.useApprox=True
+   config.charImage.background.binSize = 128
+   config.charImage.background.undersampleStyle = 'REDUCE_INTERP_ORDER'
+   config.charImage.detection.background.binSize = 128
+   config.charImage.detection.background.undersampleStyle='REDUCE_INTERP_ORDER'
+   config.charImage.detection.background.binSize = 128
+   config.charImage.detection.background.undersampleStyle = 'REDUCE_INTERP_ORDER'
      ^D
 
 The block related to the Chebychev background estimation is important to get a good background handling while coadding images
