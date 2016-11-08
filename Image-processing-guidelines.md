@@ -181,7 +181,7 @@ One may have to add the option `--timeout 9999999` when running in multiprocesso
 
 ### Assembling the coadded images
 
-    assembleCoadd.py output/coadd_dir @patches_r.txt @AB2261_coadd_good_r.list --configfile assembleCoaddConfig.py
+    assembleCoadd.py output --output output/coadd_dir @patches_r.txt @AB2261_coadd_good_r.list --configfile assembleCoaddConfig.py
 
 where the assembleCoaddConfig.py file should contain the following entries:
 
