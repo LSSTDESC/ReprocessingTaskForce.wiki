@@ -156,7 +156,7 @@ Then we need to modify a little bit the `patches.txt` file:
 
 ### Warp images to adjust them to the sky map patches
 
-    We create a file `AB2261_good_r.list` containing the following:
+    We create a file `AB2261_coadd_good_r.list` containing the following:
 
     --selectId filter=r  visit=806305 
     --selectId filter=r  visit=806306 
@@ -167,11 +167,11 @@ Then we need to modify a little bit the `patches.txt` file:
     --selectId filter=r  visit=806418 
     --selectId filter=r  visit=806419 
 
-and run the `makeCoaddTemExp` task:
+and run the `makeCoaddTempExp` task:
 
     makeCoaddTempExp.py output --output output/coadd_dir --id filter=r @patches_r.txt @AB2261_coadd_good_r.list --configfile makeCoaddTempExpConfig.py -j 4
 
-the makeCoaddTemExpConfig.py file should contain the folllowing:
+the makeCoaddTempExpConfig.py file should contain the folllowing:
 
     config.bgSubtracted=True
 This will create one warped image for each visit/CCD contributing to a each given patch/tract.
@@ -181,7 +181,7 @@ One may have to add the option `--timeout 9999999` when running in multiprocesso
 
 ### Assembling the coadded images
 
-    assembleCoadd.py output/coadd_dir @patches_r.txt @AB2261_coadd_good_r.list --config assembleCoaddConfig.py
+    assembleCoadd.py output/coadd_dir @patches_r.txt @AB2261_coadd_good_r.list --configfile assembleCoaddConfig.py
 
 where the assembleCoaddConfig.py file should contain the following entries:
 
