@@ -115,7 +115,7 @@ Then we need to modify a little bit the `patches.txt` file:
 
 and run the `makeCoaddTempExp` task:
 
-    makeCoaddTempExp.py output --output output/coadd_dir --id filter=r @patches_r.txt @AB2261_coadd_good_r.list --configfile [makeCoaddTempExpConfig.py](https://github.com/DarkEnergyScienceCollaboration/ReprocessingTaskForce/blob/master/config/makeCoaddTemExpConfig.py) -j 4
+    makeCoaddTempExp.py output --output output/coadd_dir --id filter=r @patches_r.txt @AB2261_coadd_good_r.list --configfile makeCoaddTempExpConfig.py -j 4
 
 [Sample configuration file](https://github.com/DarkEnergyScienceCollaboration/ReprocessingTaskForce/blob/master/config/makeCoaddTemExpConfig.py)
 
