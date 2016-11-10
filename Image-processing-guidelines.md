@@ -23,54 +23,6 @@ The [butler](https://confluence.slac.stanford.edu/download/attachments/198087681
 
 The processCcdConfig.py configuration file should be present in the working directory. It contains the list of customized configuration parameters to be used by the task. A sample configuration file is available [here](https://github.com/DarkEnergyScienceCollaboration/ReprocessingTaskForce/blob/master/config/forcedPhotCcdConfig.py)
 
-    cat > processConfig.py
-    # Apply the brighter fatter correction
-    config.isr.doBrighterFatter=False
-
-    config.charImage.repair.cosmicray.nCrPixelMax=1000000
-
-    # Use psfex instead of pca
-    import lsst.meas.extensions.psfex.psfexPsfDeterminer
-    config.charImage.measurePsf.psfDeterminer.name='psfex'
-
-    # Uncomment the following lines if you want to use astrometry.net instead of the default stack astrometry
-    #from lsst.meas.astrom.anetAstrometry import ANetAstrometryTask
-    #config.calibrate.astrometry.retarget(ANetAstrometryTask)
-    #config.calibrate.astrometry.solver.sipOrder=3
-
-    config.charImage.astrometry.matcher.minSnr=10.0
-    config.calibrate.astrometry.matcher.minSnr=10.0
-    config.charImage.astrometry.wcsFitter.order=4
-    config.calibrate.astrometry.wcsFitter.order=4
-
-    config.charImage.refObjLoader.filterMap = { 'i2': 'i'}
-    #config.calibrate.astrometry.solver.filterMap={ 'i2': 'i'}
-
-    config.calibrate.deblend.maxFootprintSize=2500
-
-    import lsst.pipe.tasks.colorterms
-    config.calibrate.photoCal.colorterms.data['e2v'].data['i2']=lsst.pipe.tasks.colorterms.Colorterm()
-    config.calibrate.photoCal.colorterms.data['e2v'].data['i2'].c2=0.0
-    config.calibrate.photoCal.colorterms.data['e2v'].data['i2'].c1=0.003
-    config.calibrate.photoCal.colorterms.data['e2v'].data['i2'].c0=0.0
-    config.calibrate.photoCal.colorterms.data['e2v'].data['i2'].primary='i'
-    config.calibrate.photoCal.colorterms.data['e2v'].data['i2'].secondary='r'
-
-   # The following should be included for u filter in order to lower the source detection threshold
-   # config.charImage.detection.includeThresholdMultiplier=1.0
-
-   # use Chebyshev background estimation
-   config.charImage.background.useApprox=True
-   config.charImage.detection.background.binSize=128
-   config.charImage.detection.background.useApprox=True
-   config.charImage.background.binSize = 128
-   config.charImage.background.undersampleStyle = 'REDUCE_INTERP_ORDER'
-   config.charImage.detection.background.binSize = 128
-   config.charImage.detection.background.undersampleStyle='REDUCE_INTERP_ORDER'
-   config.charImage.detection.background.binSize = 128
-   config.charImage.detection.background.undersampleStyle = 'REDUCE_INTERP_ORDER'
-     ^D
-
 The block related to the Chebychev background estimation is important to get a good background handling while coadding images
 
 ### run processCcd.py
@@ -80,13 +32,15 @@ The following setup should be issued once for all in the current shell:
     setup obs_cfht -k -t your_userid
     setup astrometry_net_data -k -t your_userid
 
-Then, processing is performed as follows:
+We are also using the non default psf determiner, psfex which requires to setup the appropriate package:
 
-    processCcd.py input --output output --id visit=806305 ccd=12 --configfile processConfig.py
+      setup meas_extensions_psfex
+
+Launching the task is performed as follows:
+
+    processCcd.py input --output output --id visit=806305 ccd=12 --configfile processCcdConfig.py
 
 In this example, the script will process the images corresponding to CCD #12 of exposure #806305. The output catalogs will be created in the output directory following a structure compatible with the butler. 
-
-With stack `v11_0` and depending on the exposure time, a crash is possible in the star selection routine used in the PSF determination. In this case, one should install the meas_algorithm package from the github master branch (see: [[Installing the LSST DM stack and the related packages]])
 
 In order to process several images in a single command, one can create a file containing the list of images as the following:
 
@@ -102,13 +56,13 @@ In order to process several images in a single command, one can create a file co
 
 Then the command will be: 
 
-     processCcd.py input --output output @AB2261_good_r.list --configfile processConfig.py  --clobber-config -j 4
+     processCcd.py input --output output @AB2261_good_r.list --configfile processCcdConfig.py  --clobber-config -j 4
 
 the parameter `-j 4` indicates that the task is going to use 4 processors (1 CCD / processor)
 
 ### Astrometry
 
-Two astrometry solvers are available. By default the LSST stack is using the algorithm developed for HSC. An alternative solver based on astrometry.net can be used by adding the following lines in processConfig.py:
+Two astrometry solvers are available. By default the LSST stack is using the algorithm originally developed for HSC. An alternative solver based on astrometry.net can be used by adding the following lines in processConfig.py:
      
      from lsst.meas.astrom.anetAstrometry import ANetAstrometryTask
      root.calibrate.astrometry.retarget(ANetAstrometryTask)
@@ -124,21 +78,13 @@ Coadding images requires several steps:
 
 This step is now greatly simplified by the use of makeDiscreteSkyMap.py which is able to automatically detect the bounding box containing a set of images
 
-the configuration file is the following:
-    
-    config.skyMap.projection='TAN'
+a sample configuration file is available [here](https://github.com/DarkEnergyScienceCollaboration/ReprocessingTaskForce/blob/master/config/makeDiscreteSkyMapConfig.py)
 
-    # dimensions of inner region of patches (x,y pixels)
-    config.skyMap.patchInnerDimensions=[4000, 4000]
+The command to launch the task is:
 
-    # nominal pixel scale (arcsec/pixel) 
-    config.skyMap.pixelScale=0.185
+    makeDiscreteSkyMap.py output --output output/coadd_dir @AB2261_good_r.list --configfile makeDiscreteSkyMapConfig.py
 
-Then the command is:
-
-    makeDiscreteSkyMap.py output --output output/coadd_dir @AB2261_good_r.list --configfile makeSkyMapConfig.py
-
-### Identify the list of (tract,patch) overlaping the region of interest
+### Identify the list of (tract,patch) overlapping the region of interest
 
 From the makeDiscreteSkyMap.py output (see above):
 
@@ -169,11 +115,8 @@ Then we need to modify a little bit the `patches.txt` file:
 
 and run the `makeCoaddTempExp` task:
 
-    makeCoaddTempExp.py output --output output/coadd_dir --id filter=r @patches_r.txt @AB2261_coadd_good_r.list --configfile makeCoaddTempExpConfig.py -j 4
+    makeCoaddTempExp.py output --output output/coadd_dir --id filter=r @patches_r.txt @AB2261_coadd_good_r.list --configfile [makeCoaddTempExpConfig.py](https://github.com/DarkEnergyScienceCollaboration/ReprocessingTaskForce/blob/master/config/makeCoaddTemExpConfig.py) -j 4
 
-the makeCoaddTempExpConfig.py file should contain the folllowing:
-
-    config.bgSubtracted=True
 This will create one warped image for each visit/CCD contributing to a each given patch/tract.
 
 One may have to add the option `--timeout 9999999` when running in multiprocessor mode (`-j`) in order to avoid a timeout error.
