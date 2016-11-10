@@ -2,7 +2,7 @@ The following guidelines have been written for the CFHT/Megacam instrument and t
 
 The fist step of the image reduction in DM stack is the `processCcd` command line task. Assuming that the stack is installed according to the [[Installing the LSST DM stack and the related packages]] page, here are the steps to set up the directory structure and run `processCcd`:
 
-* Note : The following instructions have been updated to be compatible with recent (April 2016) stack versions 
+* Note : The following instructions have been updated to be compatible with recent (November 2016) stack versions 
 
 ### Initial directory structure
     mkdir -p rawDownload/A2261
@@ -19,9 +19,9 @@ The [butler](https://confluence.slac.stanford.edu/download/attachments/198087681
      setup pipe_tasks
      ingestImages.py input rawDownload/A2261/*.fz --mode link  # The --mode link will create links instead of copying files
 
-### Create a configuration file for processCcd
+### Get or create a configuration file for processCcd
 
-The processConfig.py configuration file should be present in the working directory. It contains the list of customized configuration parameters. A working initial list can be created in the following way:
+The processCcdConfig.py configuration file should be present in the working directory. It contains the list of customized configuration parameters to be used by the task. A sample configuration file is available [here](https://github.com/DarkEnergyScienceCollaboration/ReprocessingTaskForce/blob/master/config/forcedPhotCcdConfig.py)
 
     cat > processConfig.py
     # Apply the brighter fatter correction
