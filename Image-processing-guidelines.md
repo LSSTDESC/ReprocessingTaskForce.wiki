@@ -117,6 +117,8 @@ and run the `makeCoaddTempExp` task:
 
     makeCoaddTempExp.py output --output output/coadd_dir --id filter=r @patches_r.txt @AB2261_coadd_good_r.list --configfile [makeCoaddTempExpConfig.py](https://github.com/DarkEnergyScienceCollaboration/ReprocessingTaskForce/blob/master/config/makeCoaddTemExpConfig.py) -j 4
 
+[Sample configuration file](https://github.com/DarkEnergyScienceCollaboration/ReprocessingTaskForce/blob/master/config/makeCoaddTemExpConfig.py)
+
 This will create one warped image for each visit/CCD contributing to a each given patch/tract.
 
 One may have to add the option `--timeout 9999999` when running in multiprocessor mode (`-j`) in order to avoid a timeout error.
@@ -126,12 +128,7 @@ One may have to add the option `--timeout 9999999` when running in multiprocesso
 
     assembleCoadd.py output --output output/coadd_dir @patches_r.txt @AB2261_coadd_good_r.list --configfile assembleCoaddConfig.py
 
-where the assembleCoaddConfig.py file should contain the following entries:
-
-    config.badMaskPlanes = ("BAD", "EDGE", "SAT", "INTRP", "NO_DATA",)
-    config.doMatchBackgrounds = False
-
-In order to work, `assembleCoadd` needs a special entry in `MegacamMapper.paf` (DM-4430) and a recent version of `pipe_tasks` (post DM-4305).
+[assembleCoaddConfig.py](https://github.com/DarkEnergyScienceCollaboration/ReprocessingTaskForce/blob/master/config/assembleCoaddConfig.py)
 
 The following image corresponds to tract=0, patch=5,4:
 
@@ -155,6 +152,8 @@ The successive steps of multiband processing are:
 * measureCoaddSources.py output/coadd_dir --output output/coadd_dir --id tract=1 patch=8,3 filter=z
 * mergeCoaddMeasurements.py output/coadd_dir --output output/coadd_dir --id tract=1 patch=8,3 filter=u^g^r^i^z
 
+The configuration files corresponding to each step can be taken from [here](https://github.com/DarkEnergyScienceCollaboration/ReprocessingTaskForce/tree/master/config)
+
 The final step is the forcedPhotometry which can be run at the CCD level (forcedPhotCcd.py) or at the coadd level (forcedPhotCoadd.py). 
 
 CModel should be turned on in measureCoaddSources.py using the following parameters:
@@ -165,5 +164,5 @@ CModel should be turned on in measureCoaddSources.py using the following paramet
 
 The galaxy shape measurement using meas_extensions_shapeHSM can be turned on in the multiband processing. In order to do so, the meas_extensions_shapeHSM should be installed first following the special procedure described [here](https://github.com/DarkEnergyScienceCollaboration/ReprocessingTaskForce/wiki/Installing-the-LSST-DM-stack-and-the-related-packages#installing-meas_extensions_shapehsm)
 
-First look to the color diagram of galaxy candidates from patch 2,3 of MACSJ2243.3-0935 with galaxy magnitude determined by the CModel fit
+Color diagram of galaxy candidates from patch 2,3 of MACSJ2243.3-0935 with galaxy magnitude determined by the CModel fit
 ![MACSJ2243.3-0935](https://github.com/DarkEnergyScienceCollaboration/ReprocessingTaskForce/blob/master/doc/images/colorDiag.png) 
