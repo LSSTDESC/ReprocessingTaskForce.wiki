@@ -9,6 +9,9 @@ The LSST DM documentation is maintained in [Confluence](https://confluence.lsstc
 ## Datasets
 * [[CFHT Clusters]]
 
+## Workflow
+* [[Workflow]]
+
 ## Slack channel
 For discussions related to CFHT reprocessing you can join the Slack channel : dm-cfht-repro
 
