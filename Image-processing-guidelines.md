@@ -152,7 +152,7 @@ The successive steps of multiband processing are:
 * measureCoaddSources.py output/coadd_dir --output output/coadd_dir --id tract=1 patch=8,3 filter=z
 * mergeCoaddMeasurements.py output/coadd_dir --output output/coadd_dir --id tract=1 patch=8,3 filter=u^g^r^i^z
 
-The configuration files corresponding to each step can be taken from [here](https://github.com/DarkEnergyScienceCollaboration/ReprocessingTaskForce/tree/master/config)
+The configuration files corresponding to each step can be copied from [here](https://github.com/DarkEnergyScienceCollaboration/ReprocessingTaskForce/tree/master/config)
 
 The final step is the forcedPhotometry which can be run at the CCD level (forcedPhotCcd.py) or at the coadd level (forcedPhotCoadd.py). 
 
