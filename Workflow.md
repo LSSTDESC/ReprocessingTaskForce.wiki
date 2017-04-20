@@ -19,7 +19,7 @@ For confluence, ask [confluence-admin@slac.stanford.edu](confluence-admin@slac.s
 - connect to the VM from ccage trhough ssh (ccosvms0136)
 - no password for the descprod account. From the VM, do:
     
-    sudo -l descprod -i
+    sudo -u descprod -i
 
 ## Tests
 
