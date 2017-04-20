@@ -6,7 +6,7 @@
 
 SLAC account are individual user accounts. To get a SLAC computing account, there to 
 
-    [https://confluence.slac.stanford.edu/display/LSSTDESC/Home ](https://confluence.slac.stanford.edu/display/LSSTDESC/Home )
+    https://confluence.slac.stanford.edu/display/LSSTDESC/Home
 
 For confluence, ask [confluence-admin@slac.stanford.edu](confluence-admin@slac.stanford.edu). Once the unix account created, it will automatically be used to connect to confluence.
 
