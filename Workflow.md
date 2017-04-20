@@ -1,4 +1,17 @@
-Things to clarify:
+# Introduction
+
+# Preparations
+
+## SLAC account
+
+SLAC account are individual user accounts. To get a SLAC computing account, there to 
+
+   [https://confluence.slac.stanford.edu/display/LSSTDESC/Home ](https://confluence.slac.stanford.edu/display/LSSTDESC/Home )
+
+For confluence, ask [confluence-admin@slac.stanford.edu](confluence-admin@slac.stanford.edu). Once the unix account created, it will automatically be used to connect to confluence.
+ 
+## Things to clarify
+
 - objectives: deliverable, calendar for the reprocessing campaign, success?
 - data: input and output data directories?
 - stack: what version of the stack do we want to use?
@@ -6,11 +19,13 @@ Things to clarify:
 - other things to set up at CC-IN2P3?
 - who is in charge of the coordination?
 
-# Introduction
+# DESC workflow
 
-Description :
+## Description
+
 https://www.slac.stanford.edu/exp/glast/workbook/sciToolsData/sca_workbook/srs_genericPipeline/2_introduction.html
 
-Server for DESC workflows
+## Online server
+
 http://srs.slac.stanford.edu/Pipeline-II/exp/LSST-DESC/admin.jsp
 
