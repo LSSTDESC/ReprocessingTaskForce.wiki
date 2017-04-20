@@ -9,6 +9,18 @@ SLAC account are individual user accounts. To get a SLAC computing account, ther
    [https://confluence.slac.stanford.edu/display/LSSTDESC/Home ](https://confluence.slac.stanford.edu/display/LSSTDESC/Home )
 
 For confluence, ask [confluence-admin@slac.stanford.edu](confluence-admin@slac.stanford.edu). Once the unix account created, it will automatically be used to connect to confluence.
+
+## Connections
+
+- connection between the SLCA poratl and the CC operated by a daemon runing on the VM machin
+ 
+    /home/descprod/Pipeline2/bsub/srs-sub-dev
+
+- connect to the VM from ccage trhough ssh (ccosvms0136)
+- no password for the descprod account. From the VM, do:
+    sudo -l descprod -i
+- 
+
  
 ## Things to clarify
 
