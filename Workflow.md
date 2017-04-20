@@ -38,6 +38,10 @@ or via command line at SLAC (not doc on that yet).
  /sps/lsst/dev/lsstprod/clusters/workflows/scripts/
 
 - the pipeline launch a stream of the ClustersDM task, defined by the ClustersDM.xml file,. This task contain a process called 'ingest', executing the script BATCH_NAME=ClustersBatch.sh
+
+## Scripts
+
+All scripts are currently saved under workflows/CFHT/clusters
  
 ## Things to clarify
 
