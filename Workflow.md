@@ -6,7 +6,7 @@
 
 SLAC account are individual user accounts. To get a SLAC computing account, there to 
 
-   [https://confluence.slac.stanford.edu/display/LSSTDESC/Home ](https://confluence.slac.stanford.edu/display/LSSTDESC/Home )
+    [https://confluence.slac.stanford.edu/display/LSSTDESC/Home ](https://confluence.slac.stanford.edu/display/LSSTDESC/Home )
 
 For confluence, ask [confluence-admin@slac.stanford.edu](confluence-admin@slac.stanford.edu). Once the unix account created, it will automatically be used to connect to confluence.
 
@@ -18,9 +18,26 @@ For confluence, ask [confluence-admin@slac.stanford.edu](confluence-admin@slac.s
 
 - connect to the VM from ccage trhough ssh (ccosvms0136)
 - no password for the descprod account. From the VM, do:
+    
     sudo -l descprod -i
-- 
 
+## Tests
+
+Here are an outline of what has currently been done, and should be re-tested.
+
+- script might need to be change to make sure that we don't get an error due to the fact that files already exist. See [http://srs.slac.stanford.edu/Pipeline-II/exp/SRS/log.jsp?pi=41888307](http://srs.slac.stanford.edu/Pipeline-II/exp/SRS/log.jsp?pi=41888307)
+
+- job must be launched from the web interface (login needed): 
+
+    http://srs.slac.stanford.edu/Pipeline-II/exp/LSST-DESC/admin.jsp
+
+or via command line at SLAC (not doc on that yet). 
+
+- scripts to execute must be located under
+
+ /sps/lsst/dev/lsstprod/clusters/workflows/scripts/
+
+- the pipeline launch a stream of the ClustersDM task, defined by the ClustersDM.xml file,. This task contain a process called 'ingest', executing the script BATCH_NAME=ClustersBatch.sh
  
 ## Things to clarify
 
