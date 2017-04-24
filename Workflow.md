@@ -42,6 +42,10 @@ or via command line at SLAC (not doc on that yet).
 ## Scripts
 
 All scripts are currently saved under workflows/CFHT/clusters
+
+## Twinkles workflows
+
+http://srs.slac.stanford.edu/Pipeline-II/exp/LSST-DESC/task.jsp?task=41814431
  
 ## Things to clarify
 
@@ -61,4 +65,3 @@ https://www.slac.stanford.edu/exp/glast/workbook/sciToolsData/sca_workbook/srs_g
 ## Online server
 
 http://srs.slac.stanford.edu/Pipeline-II/exp/LSST-DESC/admin.jsp
-
