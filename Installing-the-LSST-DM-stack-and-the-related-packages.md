@@ -1,7 +1,7 @@
 # LSST DM Stack
 
 ## Installing the stack
-There are several way to install the LSST DM stack,they are documented in the [LSST Confluence documentation](https://confluence.lsstcorp.org/display/LSWUG/LSST+Stack+Installation). Unless you are absolutely needing the bleeding edge version of the stack (from the master branch) we recommend to stick to the official tagged versions and to use either the [CernVM-FS distribution](https://github.com/airnandez/lsst-cvmfs).
+There are several way to install the LSST DM stack,they are documented in the [LSST Confluence documentation](https://confluence.lsstcorp.org/display/LSWUG/LSST+Stack+Installation). Unless you are absolutely needing the bleeding edge version of the stack (from the master branch) we recommend to stick to the official tagged versions and to use the [CernVM-FS distribution](https://github.com/airnandez/lsst-cvmfs).
 
 ## Configuring the stack
 If we assume that the stack is installed in _install_dir_ : 
